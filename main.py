@@ -17,8 +17,12 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(LINE)
     except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as f:
+        path = "entry.txt"
+        with open(path, "w", encoding="utf-8") as f:
             f.write(LINE)
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE and "\n" not in written
     print(LINE)
 
 
